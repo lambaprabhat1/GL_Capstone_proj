@@ -282,6 +282,52 @@ div[data-baseweb="select"] > div:focus-within {
     color: var(--ink-400); font-size: 0.8rem;
 }
 
+/* ---- Dark-mode safety ----
+   This dashboard is a fixed light theme (the app canvas and cards are forced
+   light). Streamlit's own widgets, however, follow the user's light/dark
+   setting, so in dark mode the rank/select values and labels render in light
+   text on the white cards and disappear. Pin them to readable colours here so
+   they look identical regardless of the user's Streamlit theme. */
+
+/* Widget labels in the main content area (sidebar labels stay light). */
+[data-testid="stMainBlockContainer"] label,
+[data-testid="stMainBlockContainer"] [data-testid="stWidgetLabel"] p,
+[data-testid="stMainBlockContainer"] [data-testid="stWidgetLabel"] {
+    color: var(--ink-900) !important;
+}
+
+/* Select field: white control with dark value text (ranks + every dropdown). */
+div[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    color: var(--ink-900) !important;
+}
+div[data-baseweb="select"] > div * {
+    color: var(--ink-900) !important;
+    -webkit-text-fill-color: var(--ink-900) !important;
+}
+div[data-baseweb="select"] svg {
+    fill: var(--ink-600) !important;
+    -webkit-text-fill-color: var(--ink-600) !important;
+}
+
+/* Dropdown menu (rendered in a body-level portal, so it needs global rules). */
+ul[data-baseweb="menu"] {
+    background-color: #FFFFFF !important;
+}
+ul[data-baseweb="menu"] li,
+li[role="option"] {
+    background-color: #FFFFFF !important;
+    color: var(--ink-900) !important;
+    -webkit-text-fill-color: var(--ink-900) !important;
+}
+ul[data-baseweb="menu"] li:hover,
+li[role="option"]:hover,
+li[role="option"][aria-selected="true"] {
+    background-color: rgba(14, 159, 110, 0.12) !important;
+    color: var(--ink-900) !important;
+    -webkit-text-fill-color: var(--ink-900) !important;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
     .stButton > button { transition: none; }
